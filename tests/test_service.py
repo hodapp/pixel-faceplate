@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -394,6 +395,14 @@ class RenderTests(unittest.TestCase):
 
     def test_clock_frame_size(self):
         self.assertEqual(len(render.clock(0)), 64 * 54 * 3)
+
+    def test_clock_date_order(self):
+        noon = time.mktime((2026, 3, 9, 12, 0, 0, 0, 0, -1))
+        for options, date in (({}, "3/9 PM"), ({"day_first": True}, "9/3 PM"),
+                              ({"day_first": True, "use_24h": True}, "9/3")):
+            with mock.patch.object(render.Canvas, "text", autospec=True) as text:
+                render.clock(noon, **options)
+            self.assertEqual(text.call_args_list[-1].args[3], date)
 
     def test_aura_bottom_is_brightest(self):
         frame = render.aura([(200, 100, 0)] * 17)

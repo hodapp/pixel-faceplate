@@ -22,6 +22,8 @@ DEFAULTS = {
     "art_style": "logo_dim",
     "logo_position": "bottom",
     "clock_24h": False,
+    # The date under the time: day/month (European) instead of month/day (US).
+    "clock_day_first": False,
     "clock_color": "#ff8c14",
     # Every upload lands in the panel's SPI flash (it survives a power cycle,
     # and each one looks like a sector erase), so aura samples slowly and only
@@ -95,7 +97,7 @@ def validate(changes):
             if value not in LOGO_POSITIONS:
                 raise ValueError("logo_position must be one of %s" % ", ".join(LOGO_POSITIONS))
             out[key] = value
-        elif key in ("clock_24h", "rotate"):
+        elif key in ("clock_24h", "clock_day_first", "rotate"):
             out[key] = bool(value)
         elif key == "brightness":
             out[key] = _int(value, "brightness", 0, 100)

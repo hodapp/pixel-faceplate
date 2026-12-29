@@ -159,6 +159,7 @@ class FaceplateService:
             self.cfg = dict(values)
             redraw = (
                 "mode", "image_path", "artwork_idle", "clock_color", "clock_24h",
+                "clock_day_first",
                 "art_style", "logo_position", "rotate", "game_profiles",
             )
             if any(old.get(k) != self.cfg.get(k) for k in redraw):
@@ -354,7 +355,8 @@ class FaceplateService:
         return self.steam_logo
 
     def _clock_frame(self, cfg):
-        return render.clock(color=parse_color(cfg["clock_color"]), use_24h=cfg["clock_24h"])
+        return render.clock(color=parse_color(cfg["clock_color"]), use_24h=cfg["clock_24h"],
+                            day_first=cfg["clock_day_first"])
 
     @staticmethod
     def _until_next_minute():

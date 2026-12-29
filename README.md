@@ -134,7 +134,7 @@ Quick Access menu > Decky > gear > Plugins, find Pixel Faceplate, and uninstall 
 
   ![The Steam logo on the faceplate between games, with GabeCubeAura's controller battery meter on the light bar](docs/idle-steam-logo.jpg)
 
-- Clock: Large digits in a color of your choice, 12 or 24 hour. Redrawn once a minute.
+- Clock: Large digits in a color of your choice, 12 or 24 hour, with the date as month/day or, with Day before month on, day/month. Redrawn once a minute.
 - Light bar aura: Copies the Steam Machine's light bar colors onto the panel as a glow, so it follows GabeCubeAura or Steam's own LED effects. It checks once a minute by default and ignores small changes.
 - Custom image: Any PNG, JPG, GIF or BMP on the Steam Machine, cropped to fit.
 

@@ -161,6 +161,14 @@ export function ClockRows({ f, status }: Props) {
       <PanelSectionRow>
         <ToggleField label="24-hour clock" checked={s.clock_24h} onChange={(value) => f.save({ clock_24h: value })} />
       </PanelSectionRow>
+      <PanelSectionRow>
+        <ToggleField
+          label="Day before month"
+          description="European date (31/12) instead of US (12/31)"
+          checked={s.clock_day_first}
+          onChange={(value) => f.save({ clock_day_first: value })}
+        />
+      </PanelSectionRow>
     </>
   );
 }
