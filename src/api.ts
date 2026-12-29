@@ -15,6 +15,7 @@ export interface Settings {
   art_style: ArtStyle;
   logo_position: LogoPosition;
   clock_24h: boolean;
+  clock_day_first: boolean;
   clock_color: string;
   aura_interval: number;
   image_path: string;

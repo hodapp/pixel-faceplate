@@ -82,14 +82,15 @@ class Canvas:
         return bytes(self.px)
 
 
-def clock(now=None, color=(255, 140, 20), use_24h=False):
+def clock(now=None, color=(255, 140, 20), use_24h=False, day_first=False):
     now = time.localtime(now)
     canvas = Canvas()
     hour = now.tm_hour if use_24h else (now.tm_hour % 12 or 12)
     hhmm = "%d:%02d" % (hour, now.tm_min) if not use_24h else "%02d:%02d" % (hour, now.tm_min)
     width = Canvas.text_width(hhmm, BIG, 2)
     canvas.text((WIDTH - width) // 2, 12, hhmm, color, BIG, 2)
-    line = "%d/%d" % (now.tm_mon, now.tm_mday)
+    date = (now.tm_mday, now.tm_mon) if day_first else (now.tm_mon, now.tm_mday)
+    line = "%d/%d" % date
     if not use_24h:
         line += " " + ("AM" if now.tm_hour < 12 else "PM")
     dim = tuple(c // 3 for c in color)
